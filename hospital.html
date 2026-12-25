@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Previsão de alta e leitos — Glaube Carneiro</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<h1>Previsão de alta e leitos</h1>
+<p>Indicadores reais da base UCI Diabetes 130-US Hospitals: <strong>101.766 internações</strong>, permanência média de 4,4 dias, reinternação em 30 dias de <strong>11,39%</strong>, mortalidade de 1,62%; modelo de reinternação com AUC 0,633. A demo abaixo usa o modelo de alta de hoje ajustado num <strong>hospital simulado (simulação rotulada)</strong>, AUC 0,718 na simulação e <strong>0,609</strong> na validação em base real.</p>
+<div class="cartao">
+<label>Especialidade</label><select id="esp"><option>Clínica Médica</option><option>Cardiologia</option><option>Cirurgia Geral</option><option selected>Ortopedia</option><option>Pediatria</option><option>UTI Adulto</option></select>
+<div class="grade"><div><label>Dias já internado</label><input id="dias" type="number" value="4" min="0" max="30"></div>
+<div><label>Idade</label><input id="idade" type="number" value="68" min="0" max="110"></div>
+<div><label>Comorbidades</label><input id="comorb" type="number" value="2" min="0" max="10"></div>
+<div><label>Gravidade (1–5, simulada)</label><input id="grav" type="number" value="2" min="1" max="5"></div></div>
+<label><input id="exame" type="checkbox" style="width:auto"> Exame pendente</label><br>
+<label><input id="parecer" type="checkbox" checked style="width:auto"> Parecer pendente</label><br>
+<label><input id="emerg" type="checkbox" style="width:auto"> Veio da emergência</label><br>
+<label><input id="fds" type="checkbox" style="width:auto"> Fim de semana</label><br><br>
+<button onclick="rodar()">Testar com exemplo</button>
+<div id="saida" style="margin-top:12px"></div></div>
+<p class="aviso">Paciente do exemplo é fictício e o hospital é simulado: a probabilidade é saída do modelo da simulação, não previsão clínica nem recomendação de alta. Pendências acionáveis (exame, parecer) são o que a equipe consegue destravar de manhã; é para isso que o painel serve.</p>
+<script>
+function rodar(){var p={especialidade:document.getElementById('esp').value,dias:+document.getElementById('dias').value,idade:+document.getElementById('idade').value,comorbidades:+document.getElementById('comorb').value,gravidade:+document.getElementById('grav').value,examePendente:document.getElementById('exame').checked,parecerPendente:document.getElementById('parecer').checked,emergencia:document.getElementById('emerg').checked,fimDeSemana:document.getElementById('fds').checked};
+var prob=Logica.probAltaHoje(p);var sem=Logica.probAltaHoje(Object.assign({},p,{examePendente:false,parecerPendente:false}));
+document.getElementById('saida').innerHTML='<div class="destaque">Chance de alta hoje (modelo do hospital <strong>simulado</strong>): <strong>'+(100*prob).toFixed(1).replace('.',',')+'%</strong>. Sem as pendências marcadas, seria '+(100*sem).toFixed(1).replace('.',',')+'%: a diferença é o que destravar exame/parecer de manhã pode antecipar, na simulação.</div>';}
+rodar();
+</script><p><small><a href="index.html">← Portfólio de ciência de dados</a> · cálculo local, sem cadastro, sem API ao vivo.</small></p></main><script src="logica.js"></script></body></html>

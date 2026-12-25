@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Score de crédito e cutoff — Glaube Carneiro</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<h1>Score de crédito e cutoff</h1>
+<p>Regressão logística interpretável sobre a base pública Statlog German Credit (UCI), 1.000 clientes, 700 bons e 300 maus. AUC-ROC <strong>0,803</strong> no teste e 0,785 em validação cruzada. Pela matriz de custo 5:1 da UCI, o corte ótimo é probabilidade de mau pagador de <strong>0,40</strong>, não 0,50.</p>
+<div class="cartao"><label>Aprovar até qual faixa de risco?</label>
+<select id="faixa"><option value="0">Só A (baixo)</option><option value="1" selected>A e B</option><option value="2">A, B e C</option><option value="3">Todas (A–D)</option></select>
+<button onclick="rodar()">Testar com exemplo</button>
+<div id="saida" style="margin-top:12px"></div></div>
+<table><tr><th>Faixa</th><th>Prob. de mau</th><th>Clientes</th><th>Inadimplência real</th></tr>
+<tr><td>A baixo</td><td>&lt; 15%</td><td>214</td><td>6,1%</td></tr>
+<tr><td>B médio</td><td>15–30%</td><td>181</td><td>13,8%</td></tr>
+<tr><td>C alto</td><td>30–50%</td><td>198</td><td>25,3%</td></tr>
+<tr><td>D muito alto</td><td>≥ 50%</td><td>407</td><td>52,1%</td></tr></table>
+<p class="aviso">Probabilidades fora da amostra (validação cruzada) conferidas contra a inadimplência real da base. Base histórica alemã, valores em marco alemão: prova de método, não política pronta para um banco brasileiro. Nenhum dado sintético neste projeto.</p>
+<script>
+function rodar(){var i=+document.getElementById('faixa').value;var r=Logica.politicaCredito(i);
+document.getElementById('saida').innerHTML='<div class="destaque">Aprovando até a faixa '+Logica.FAIXAS[i].faixa+': <strong>'+r.aprovados+' de 1.000 clientes ('+r.pctAprovados.toFixed(1).replace('.',',')+'%)</strong>, com inadimplência real de <strong>'+r.inadimplencia.toFixed(1).replace('.',',')+'%</strong> entre os aprovados ('+r.mausAprovados+' maus pagadores). Apertar o corte reduz a inadimplência e também a aprovação: é esse o trade-off que o cutoff de 0,40 equilibra pelo custo 5:1.</div>';}
+rodar();
+</script><p><small><a href="index.html">← Portfólio de ciência de dados</a> · cálculo local, sem cadastro, sem API ao vivo.</small></p></main><script src="logica.js"></script></body></html>

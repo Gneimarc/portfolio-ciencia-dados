@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triagem de alertas de fraude — Glaube Carneiro</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<h1>Triagem de alertas de fraude</h1>
+<p>Base pública ULB/Worldline de transações de cartão: 284.807 transações, 492 fraudes (0,17%). No teste temporal, a fila de alertas tem 2.662 itens com 94 fraudes. Ordenar por <strong>perda esperada</strong> (probabilidade × valor) captura <strong>80% do valor fraudado revisando 27 alertas</strong>; na fila cronológica seriam 1.552.</p>
+<div class="cartao"><label>Capacidade de revisão (alertas)</label>
+<select id="cap"><option>50</option><option selected>100</option><option>200</option><option>500</option></select>
+<button onclick="rodar()">Testar com exemplo</button>
+<div id="saida" style="margin-top:12px"></div></div>
+<p class="aviso">Pontos medidos no teste do projeto, sem interpolação inventada entre capacidades. Valor na unidade monetária da base. Capturar valor não é o mesmo que capturar casos: com 50 revisões são 26 das 94 fraudes, mas 90,8% do valor. Nenhuma economia comprovada em cliente: é resultado em base pública.</p>
+<script>
+function rodar(){var c=+document.getElementById('cap').value;var r=Logica.triagemFraude(c);
+document.getElementById('saida').innerHTML='<div class="destaque">Revisando <strong>'+c+' alertas</strong> na fila priorizada: <strong>'+r.pctValor.toFixed(1).replace('.',',')+'% do valor fraudado</strong> capturado ('+r.fraudes+' fraudes encontradas, precisão de '+r.precisao.toFixed(1).replace('.',',')+'% no topo). Na fila cronológica, os mesmos '+c+' alertas capturariam só '+r.pctValorFifo.toFixed(1).replace('.',',')+'% do valor.</div>';}
+rodar();
+</script><p><small><a href="index.html">← Portfólio de ciência de dados</a> · cálculo local, sem cadastro, sem API ao vivo.</small></p></main><script src="logica.js"></script></body></html>
